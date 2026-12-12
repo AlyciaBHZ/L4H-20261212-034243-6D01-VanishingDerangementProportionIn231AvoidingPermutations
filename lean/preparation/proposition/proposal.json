@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each length $n$, let $A_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ that avoid the pattern $231$, and let $D_n$ be the subset consisting of derangements.",
+      "id": "finite-permutation-sets",
+      "lean_fragment": "    let avoiders (n : ℕ) : Finset (Equiv.Perm (Fin n)) :=\n      Finset.univ.filter fun π =>\n        ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ π k < π i ∧ π i < π j\n    let proportion (n : ℕ) : ℝ :=\n      (((avoiders n).filter fun π => ∀ i : Fin n, π i ≠ i).card : ℝ) /",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $\\pi$ avoids $231$ if there are no indices $i<j<k$ such that $\\pi(k)<\\pi(i)<\\pi(j)$.",
+      "id": "classical-pattern-avoidance",
+      "lean_fragment": "      Finset.univ.filter fun π =>\n        ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ π k < π i ∧ π i < π j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A derangement satisfies $\\pi(i)\\ne i$ at every index.",
+      "id": "derangement-filter",
+      "lean_fragment": "(((avoiders n).filter fun π => ∀ i : Fin n, π i ≠ i).card : ℝ) /",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The identity permutation belongs to $A_n$ for every $n$, so the denominator is positive.",
+      "id": "positive-denominator",
+      "lean_fragment": "    let avoiders (n : ℕ) : Finset (Equiv.Perm (Fin n)) :=\n      Finset.univ.filter fun π =>\n        ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ π k < π i ∧ π i < π j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\frac{|D_n|}{|A_n|}=0.\n$$",
+      "id": "real-ratio-limit",
+      "lean_fragment": "    let proportion (n : ℕ) : ℝ :=\n      (((avoiders n).filter fun π => ∀ i : Fin n, π i ≠ i).card : ℝ) /\n        ((avoiders n).card : ℝ)\n    Tendsto proportion atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c0eef4fcc42f3e482da114bc7ee58d16b142433",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether uniformly sampled avoiders have a fixed point with probability tending to one as length grows. Inversion gives the same question for the pattern three one two.",
+      "credit": "Vincent Vatter poses the question in the second arXiv version. Robertson, Saracino, and Zeilberger give initial counts and a strict comparison. Sergi Elizalde gives the continued fraction for the fixed-point distribution for the inverse pattern.",
+      "motivation": "Figure Four compares derangement proportions for short patterns. For the pattern two three one, Vatter asks whether the proportion tends to zero as length grows.",
+      "statement": "For each length $n$, let $A_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ that avoid the pattern $231$, and let $D_n$ be the subset consisting of derangements. Does their proportion tend to zero as the length tends to infinity?\n\n$$\n\\lim_{n\\to\\infty}\\frac{|D_n|}{|A_n|}=0.\n$$",
+      "title": "Does the derangement proportion among permutations avoiding 231 tend to zero?"
+    },
+    "zh": {
+      "contribution": "命题询问在所有同一长度的避免置换中均匀抽样，抽到至少有一个固定点的置换的概率是否随长度增大趋于一。逐长度取逆给出模式三一二的等价问题。",
+      "credit": "Vincent Vatter 在 arXiv 第二版提出此问。Robertson、Saracino 和 Zeilberger 给出初始计数及严格比较。Sergi Elizalde 给出避免逆模式的置换按固定点数计数的连分式。",
+      "motivation": "图四比较几种短模式的错排比例。Vatter 据此询问，避免模式二三一的置换中，错排比例是否随长度增大趋于零。",
+      "statement": "对每个长度 $n$，设 $A_n$ 是 $\\{1,\\ldots,n\\}$ 上避免模式 $231$ 的置换集合，$D_n$ 是其中的错排集合。长度趋于无穷时，错排比例是否趋于零？\n\n$$\n\\lim_{n\\to\\infty}\\frac{|D_n|}{|A_n|}=0.\n$$",
+      "title": "避免 231 的置换中错排比例是否趋于零？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034243-6D01-VanishingDerangementProportionIn231AvoidingPermutations",
+  "review_scope": {
+    "boundary_cases": "The empty permutation is a derangement and avoids the pattern, so the first ratio is one. At length one the permutation has a fixed point. For length below three a forbidden triple is impossible. Finite initial values are immaterial to the limit.",
+    "correspondence": {
+      "conclusion": "The ratio of the derangement count to the total avoidance count converges to zero in the real numbers along lengths tending to infinity.",
+      "correspondence": "Shifting positions and values together by one identifies the zero-based finite type with the one-based set in the manuscript, preserving ordering and fixed points. The two filters therefore implement the two finite sets in the manuscript.",
+      "definitions": "The forbidden subsequence has three entries of relative ranks two, three, one. A derangement has its image different from its index at every index. The two sets are counted separately at each length.",
+      "hypotheses": "Lengths range over the natural numbers. The pattern test concerns strictly increasing positions, and the identity supplies a positive denominator at each length.",
+      "reviewer": "site-review-_D8_48k6pOrYrjyNfm-JY4or4ZfhyvEYJvvjKENrVEU",
+      "scope": "The target formalizes the single-pattern Question Four point Two. Inversion preserves both counts and transfers the result to the inverse pattern at every length. The adjacent questions on general permutation classes are independent.",
+      "source_statement": "Page sixteen of the second version asks whether the limiting proportion of derangements among permutations avoiding the pattern two three one is zero."
+    },
+    "dependencies": "Mathlib supplies finite permutations, classical decidability of filters, real arithmetic, and filter convergence. The paper supplies the definitions and poses the limiting question.",
+    "domains": "Length is a natural number. Each permutation is a bijection of the finite ordered index set to itself. The ratio uses real division after both cardinalities are coerced.",
+    "nonvacuity": "The identity permutation always avoids the pattern because increasing positions give increasing values. Its membership makes the denominator positive even at length zero.",
+    "preparer": "site-publication-8c0eef4fcc42f3e482da114bc7ee58d16b142433",
+    "reviewer": "site-review-_D8_48k6pOrYrjyNfm-JY4or4ZfhyvEYJvvjKENrVEU",
+    "source_sha256": "54609a39e978fc5c1ef0f8ec7eee8afedafd242cf7ae5a8d2906d9d50d072ad2",
+    "target_digest": "e2f2f4d4a8f379ea6212553ae304d6515a7fe621330de394585a7c9d9092c027"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincent Vatter"
+    ],
+    "locator": "ArXiv version two, Section Four, page sixteen, Question Four point Two.",
+    "path": "README.md",
+    "prior_credit": "Vincent Vatter records the question and gives numerical evidence in Figure Four. Robertson, Saracino, and Zeilberger computed initial terms and proved the comparison with the derangements avoiding the pattern one three two. Sergi Elizalde obtained a continued fraction for the fixed-point distribution of permutations avoiding the inverse pattern.",
+    "revision": "8c0eef4fcc42f3e482da114bc7ee58d16b142433",
+    "sha256": "54609a39e978fc5c1ef0f8ec7eee8afedafd242cf7ae5a8d2906d9d50d072ad2"
+  },
+  "source_digest": "54609a39e978fc5c1ef0f8ec7eee8afedafd242cf7ae5a8d2906d9d50d072ad2",
+  "sources": {
+    "README.md": {
+      "sha256": "54609a39e978fc5c1ef0f8ec7eee8afedafd242cf7ae5a8d2906d9d50d072ad2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\n\nnoncomputable def wishpool_target_prop : Prop := by\n  classical\n  exact\n    let avoiders (n : ℕ) : Finset (Equiv.Perm (Fin n)) :=\n      Finset.univ.filter fun π =>\n        ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ π k < π i ∧ π i < π j\n    let proportion (n : ℕ) : ℝ :=\n      (((avoiders n).filter fun π => ∀ i : Fin n, π i ≠ i).card : ℝ) /\n        ((avoiders n).card : ℝ)\n    Tendsto proportion atTop (nhds (0 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "e2f2f4d4a8f379ea6212553ae304d6515a7fe621330de394585a7c9d9092c027"
+  },
+  "target_id": "proposition"
+}

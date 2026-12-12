@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty finite type has one equivalence with itself, giving the unique empty permutation at length zero.",
+      "clause": "finite-permutation-sets",
+      "conclusion": "The avoidance set supplies the denominator and provides the domain of the subsequent derangement filter.",
+      "definitions": "A permutation is a bijection of the index set. Shifting source indexes and values together by one preserves their orders and fixed points.",
+      "dependencies": "Mathlib supplies finite equivalences, the universal finite set, and classical decidability for filtering.",
+      "hypotheses": "Both sets use the same length. Membership in the smaller set requires avoidance and absence of fixed points.",
+      "nonvacuity": "The identity belongs to the avoidance set and witnesses a nonempty denominator at every length.",
+      "quantifiers": "At every natural length the avoidance filter ranges over every permutation of the corresponding finite index set.",
+      "scope_and_credit": "These sets represent the population and its subset as used in Vatter’s Question Four point Two on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths zero, one, and two have no three increasing positions, so every permutation at those lengths passes the avoidance test.",
+      "clause": "classical-pattern-avoidance",
+      "conclusion": "An element passes the avoidance filter exactly when every candidate triple fails to realize that relative order.",
+      "definitions": "The third image is smallest, the first is intermediate, and the second is largest. These are the relative ranks two, three, one.",
+      "dependencies": "The definition uses the order on finite indices and on their images under the same permutation.",
+      "hypotheses": "The positions are strictly increasing, which makes them distinct and permits nonconsecutive positions.",
+      "nonvacuity": "The identity has increasing images at increasing positions, and hence the third image is greater than the first.",
+      "quantifiers": "The negated existence quantifier ranges over all triples of positions in the finite permutation.",
+      "scope_and_credit": "Vatter defines containment by order-isomorphic subsequences on page two and specifies the pattern two three one in Question Four point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty permutation satisfies the condition vacuously. The singleton permutation fails it at its one index.",
+      "clause": "derangement-filter",
+      "conclusion": "The cardinality of the inner filtered set counts derangements among the avoiders, as required by the source.",
+      "definitions": "A fixed point is an index sent to itself. The universal inequality selects precisely the permutations with no fixed point.",
+      "dependencies": "Equality of elements of the finite index type and classical filtering provide the fixed-point test and resulting cardinality.",
+      "hypotheses": "The numerator filters the avoiders of the same length used in the denominator, imposing both required properties.",
+      "nonvacuity": "The numerator may be zero at a given length. Identity membership keeps the full avoidance count positive.",
+      "quantifiers": "The fixed-point inequality is tested at every index of each permutation already in the avoidance set.",
+      "scope_and_credit": "Page fourteen identifies fixed points as diagonal entries. The target applies that definition to the class named in Question Four point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty identity avoids the pattern by absence of triples and gives an avoidance count of one.",
+      "clause": "positive-denominator",
+      "conclusion": "The avoidance set has positive cardinality and its real coercion is positive, so real division uses a nonzero denominator.",
+      "definitions": "For the identity, the images of three strictly increasing positions are those same positions in the same order.",
+      "dependencies": "The witness uses the identity finite equivalence, the strict order on indices, and positivity of the real coercion of a positive count.",
+      "hypotheses": "The denominator filter requires avoidance alone. The identity membership argument uses only the order on the index set.",
+      "nonvacuity": "The identity is an explicit witness of nonemptiness since its third image is greater than its first image along any increasing triple.",
+      "quantifiers": "There is an identity permutation for every natural length, including length zero.",
+      "scope_and_credit": "The manuscript makes explicit the nonemptiness implicit in the per-length proportion on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Including the ratio at length zero has no effect on eventual values and consequently no effect on the limit.",
+      "clause": "real-ratio-limit",
+      "conclusion": "The frozen proposition is convergence to zero. A proof answers Question Four point Two affirmatively and a proof of its negation answers it negatively.",
+      "definitions": "The two finite counts are cast to real numbers before dividing. The codomain neighborhood filter is centered at real zero.",
+      "dependencies": "Mathlib’s real field, natural-number order, neighborhood filter, and filter convergence express the usual real sequential limit.",
+      "hypotheses": "Each denominator is positive by identity membership. The target includes convergence as part of the conclusion.",
+      "nonvacuity": "The real ratio is well-defined at every length because the avoidance population is nonempty.",
+      "quantifiers": "For each positive real tolerance all sufficiently large natural lengths have real ratio at distance from zero below that tolerance.",
+      "scope_and_credit": "Vatter asks whether this limiting value is zero. Figure Four and the preceding computations supply numerical evidence in the second version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f804874447676a88662315b9d16beaad7f8cfbf748527925f0d5128bf1f4629c",
+  "repository": "lean4human/L4H-20261212-034243-6D01-VanishingDerangementProportionIn231AvoidingPermutations",
+  "reviewer_operation": "site-review-_D8_48k6pOrYrjyNfm-JY4or4ZfhyvEYJvvjKENrVEU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the finite permutation population, the forbidden relative order, the universal absence of fixed points, positivity of the denominator, and the real zero limit asked about in Question Four point Two. Pages two and three define pattern containment, page fourteen gives the fixed-point convention, and page sixteen supplies the complete question. The fixed version presents computations as evidence. The frozen proposition retains the entire affirmative statement.",
+  "source_digest": "54609a39e978fc5c1ef0f8ec7eee8afedafd242cf7ae5a8d2906d9d50d072ad2",
+  "target_id": "proposition"
+}
