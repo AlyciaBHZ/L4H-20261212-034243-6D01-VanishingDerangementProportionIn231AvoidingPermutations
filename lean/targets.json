@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034243-6D01-VanishingDerangementProportionIn231AvoidingPermutations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each length $n$, let $A_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ that avoid the pattern $231$, and let $D_n$ be the subset consisting of derangements. Does their proportion tend to zero as the length tends to infinity?\n\n$$\n\\lim_{n\\to\\infty}\\frac{|D_n|}{|A_n|}=0.\n$$",
+          "title": "Does the derangement proportion among permutations avoiding 231 tend to zero?",
+          "value": "The question asks whether a uniformly sampled permutation avoiding the pattern two three one has a fixed point with probability tending to one."
+        },
+        "zh": {
+          "statement": "对每个长度 $n$，设 $A_n$ 是 $\\{1,\\ldots,n\\}$ 上避免模式 $231$ 的置换集合，$D_n$ 是其中的错排集合。长度趋于无穷时，错排比例是否趋于零？\n\n$$\n\\lim_{n\\to\\infty}\\frac{|D_n|}{|A_n|}=0.\n$$",
+          "title": "避免 231 的置换中错排比例是否趋于零？",
+          "value": "这道题问，在所有避免模式二三一的等长置换中均匀抽样，抽到至少有一个固定点的置换的概率是否趋于一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vincent Vatter"
+        ],
+        "locator": "ArXiv version two, Section Four, page sixteen, Question Four point Two.",
+        "path": "README.md",
+        "prior_credit": "Vincent Vatter records the question and gives numerical evidence in Figure Four. Robertson, Saracino, and Zeilberger computed initial terms and proved the comparison with the derangements avoiding the pattern one three two. Sergi Elizalde obtained a continued fraction for the fixed-point distribution of permutations avoiding the inverse pattern.",
+        "revision": "8c0eef4fcc42f3e482da114bc7ee58d16b142433",
+        "sha256": "54609a39e978fc5c1ef0f8ec7eee8afedafd242cf7ae5a8d2906d9d50d072ad2"
+      },
+      "state": "preparing",
+      "target_digest": "e2f2f4d4a8f379ea6212553ae304d6515a7fe621330de394585a7c9d9092c027"
+    }
+  }
 }
