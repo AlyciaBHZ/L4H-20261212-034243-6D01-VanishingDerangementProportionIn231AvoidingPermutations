@@ -24,6 +24,30 @@
           "value": "这道题问，在所有避免模式二三一的等长置换中均匀抽样，抽到至少有一个固定点的置换的概率是否趋于一。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation is a derangement and avoids the pattern, so the first ratio is one. At length one the permutation has a fixed point. For length below three a forbidden triple is impossible. Finite initial values are immaterial to the limit.",
+        "correspondence": {
+          "conclusion": "The ratio of the derangement count to the total avoidance count converges to zero in the real numbers along lengths tending to infinity.",
+          "correspondence": "Shifting positions and values together by one identifies the zero-based finite type with the one-based set in the manuscript, preserving ordering and fixed points. The two filters therefore implement the two finite sets in the manuscript.",
+          "definitions": "The forbidden subsequence has three entries of relative ranks two, three, one. A derangement has its image different from its index at every index. The two sets are counted separately at each length.",
+          "hypotheses": "Lengths range over the natural numbers. The pattern test concerns strictly increasing positions, and the identity supplies a positive denominator at each length.",
+          "reviewer": "site-review-_D8_48k6pOrYrjyNfm-JY4or4ZfhyvEYJvvjKENrVEU",
+          "scope": "The target formalizes the single-pattern Question Four point Two. Inversion preserves both counts and transfers the result to the inverse pattern at every length. The adjacent questions on general permutation classes are independent.",
+          "source_statement": "Page sixteen of the second version asks whether the limiting proportion of derangements among permutations avoiding the pattern two three one is zero."
+        },
+        "dependencies": "Mathlib supplies finite permutations, classical decidability of filters, real arithmetic, and filter convergence. The paper supplies the definitions and poses the limiting question.",
+        "domains": "Length is a natural number. Each permutation is a bijection of the finite ordered index set to itself. The ratio uses real division after both cardinalities are coerced.",
+        "evidence": {
+          "audit_sha256": "f8707792098f4a02a9c565dc461b401c94144c433b21762c610b8af79af1fef3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f804874447676a88662315b9d16beaad7f8cfbf748527925f0d5128bf1f4629c"
+        },
+        "nonvacuity": "The identity permutation always avoids the pattern because increasing positions give increasing values. Its membership makes the denominator positive even at length zero.",
+        "preparer": "site-publication-8c0eef4fcc42f3e482da114bc7ee58d16b142433",
+        "reviewer": "site-review-_D8_48k6pOrYrjyNfm-JY4or4ZfhyvEYJvvjKENrVEU",
+        "source_sha256": "54609a39e978fc5c1ef0f8ec7eee8afedafd242cf7ae5a8d2906d9d50d072ad2",
+        "target_digest": "e2f2f4d4a8f379ea6212553ae304d6515a7fe621330de394585a7c9d9092c027"
+      },
       "source": {
         "authors": [
           "Vincent Vatter"
@@ -34,7 +58,7 @@
         "revision": "8c0eef4fcc42f3e482da114bc7ee58d16b142433",
         "sha256": "54609a39e978fc5c1ef0f8ec7eee8afedafd242cf7ae5a8d2906d9d50d072ad2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2f2f4d4a8f379ea6212553ae304d6515a7fe621330de394585a7c9d9092c027"
     }
   }
